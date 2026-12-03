@@ -1,7 +1,7 @@
 // Einstellungen und Wohnungsdaten. Diese Datei pflegt Claude.
 
 // Web-App-Adresse des Google-Skripts (endet auf /exec). Leer = Testmodus, alles bleibt im eigenen Browser.
-window.API_URL = '';
+window.API_URL = 'https://script.google.com/macros/s/AKfycbyONEHnYytimwgyC7BRdT9D5Z10dCZoG_CcBDXOX_29Kywe5z_TQasWNwkL1XUmwbI/exec';
 
 // Wer mitreist. Beim ersten Öffnen wählt jeder seinen Namen.
 window.NAMES = ['Puccini', 'Christopher', 'Bartosch'];
