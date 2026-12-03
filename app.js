@@ -40,14 +40,18 @@
   let me = null;
   const params = new URLSearchParams(location.search);
   const pick = params.get('ich');
-  const findName = n => NAMES.find(x => x.toLowerCase() === String(n || '').trim().toLowerCase()) || null;
+  const GUESTS = window.GUESTS || [];
+  const PEOPLE = NAMES.concat(GUESTS);
+  const isGuest = () => GUESTS.includes(me);
+  const findName = n => PEOPLE.find(x => x.toLowerCase() === String(n || '').trim().toLowerCase()) || null;
   try { me = findName(localStorage.getItem('skg-me')); } catch (e) {}
   if (findName(pick)) { me = findName(pick); try { localStorage.setItem('skg-me', me); } catch (e) {} }
 
   const dlg = $('#who');
   const whoBtns = $('#who-btns');
-  NAMES.forEach(n => {
-    const b = el('button', '', n);
+  PEOPLE.forEach(n => {
+    const b = el('button', GUESTS.includes(n) ? 'ghost' : '', n);
+    if (GUESTS.includes(n)) b.append(el('span', 'who-sub', ' · nur ansehen und chatten'));
     b.type = 'button';
     b.addEventListener('click', () => { setMe(n); dlg.close(); });
     whoBtns.appendChild(b);
@@ -95,6 +99,7 @@
 
   const send = async (type, apt, value) => {
     if (!me) { askWho(); return false; }
+    if (isGuest() && (type !== 'chat' || String(apt).startsWith('_'))) return false;  // Gäste dürfen nur chatten
     const row = [Date.now(), type, apt, me, value];
     if (!API) {
       rows.push(row);
@@ -295,6 +300,7 @@
       raus: 'Noch keine Wohnung mit dreimal Nein.'
     }[group];
     $('#me-name').textContent = me || 'noch niemand';
+    lockGuest();
     renderChats();
     renderSuggest();
     applyCosts();
@@ -332,6 +338,15 @@
     } catch (e) {}
   };
 
+  // Gastansicht: Abstimmknöpfe ausblenden, Kostenrechner und Vorschlagsfeld sperren
+  const lockGuest = () => {
+    const g = isGuest();
+    document.body.classList.toggle('guest', g);
+    costPanel.querySelectorAll('input,select,button').forEach(x => { x.disabled = g; });
+    const sf = $('#sg-form');
+    if (sf) sf.querySelectorAll('input,button').forEach(x => { x.disabled = g; });
+  };
+
   const queueSave = () => {
     clearTimeout(saveTimer);
     $('#cost-who').textContent = 'Wird gespeichert …';
@@ -367,6 +382,7 @@
       tr.querySelector('.am').value = items[i].a;
       tr.querySelector('.un').value = UNITS[items[i].u] ? items[i].u : 'pp';
     });
+    lockGuest();
     calc(save);
   };
 

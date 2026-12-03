@@ -6,6 +6,9 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbyONEHnYytimwgyC7BRdT9
 // Wer mitreist. Beim ersten Öffnen wählt jeder seinen Namen.
 window.NAMES = ['Puccini', 'Christopher', 'Bartosch'];
 
+// Gäste dürfen alles ansehen und chatten, aber nicht abstimmen, keine Kosten ändern und nichts vorschlagen.
+window.GUESTS = ['Gast'];
+
 (() => {
   const BK = s => 'https://www.booking.com/hotel/gr/' + s + '.de.html?checkin=2027-05-03&checkout=2027-05-10&group_adults=3&no_rooms=1&group_children=0';
   const AB = id => 'https://www.airbnb.de/rooms/' + id + '?adults=3&check_in=2027-05-03&check_out=2027-05-10';

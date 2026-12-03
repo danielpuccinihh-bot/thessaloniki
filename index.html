@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="band">
@@ -148,9 +148,11 @@
         <button type="submit">Vorschlagen</button>
       </form>
       <p class="sg-msg" id="sg-msg" role="status"></p>
+      <p class="guest-only sg-msg">Als Gast kannst du keine Wohnungen vorschlagen. Schreib den Link einfach in einen Chat.</p>
       <ul class="sg-list" id="sg-list"></ul>
     </div>
 
+    <p class="guest-only guest-note">Du bist als Gast hier: Du kannst alles ansehen und in den Chats mitschreiben. Abstimmen, Wohnungen vorschlagen und Kosten ändern machen die drei Mitreisenden.</p>
     <div class="subtabs" id="subtabs" role="group" aria-label="Wohnungen filtern">
       <button type="button" data-g="neu" aria-pressed="true">Neu <span class="n">0</span></button>
       <button type="button" data-g="offen" aria-pressed="false">Ausstehend <span class="n">0</span></button>
@@ -208,6 +210,7 @@
           <button type="button" id="reset" class="ghost">Beispielwerte laden</button>
         </div>
         <p class="cost-who" id="cost-who">Noch niemand hat etwas geändert. Das sind Beispielwerte.</p>
+        <p class="guest-only cost-who">Als Gast kannst du die Kosten ansehen, aber nicht ändern.</p>
         <p class="note">Beispielwerte: Flug laut Google Flights (Mo 3. – Mo 10.), Wohnung grob nach unseren Favoriten, alles andere geschätzt. „Pro Tag“ zählt Nächte + 1, also <span id="dcount">8</span> Tage.</p>
       </div>
       <aside class="panel result">
@@ -233,7 +236,7 @@
   <div id="who-btns"></div>
 </dialog>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

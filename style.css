@@ -203,3 +203,9 @@ dialog h2{font-size:26px}
 .sg-st.err{color:#c0392b}
 .sg-by{color:var(--muted)}
 @media(max-width:560px){.sg-form{grid-template-columns:minmax(0,1fr)}}
+.guest-only{display:none}
+.guest .guest-only{display:block}
+.guest .vote{display:none}
+.guest-note{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--sun) 22%,var(--bg));border:1px solid color-mix(in srgb,var(--sun) 60%,var(--line))}
+.who-sub{font-weight:400;font-size:14px;opacity:.8}
+#who-btns button.ghost{color:var(--ink)}
