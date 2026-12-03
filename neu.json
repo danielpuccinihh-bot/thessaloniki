@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "sunshine",
+    "name": "Sunshine Grand Apartment-metro station",
+    "area": "Mikinon 35, Analipsi, Dachwohnung 100 m von der Metro",
+    "url": "https://www.booking.com/hotel/gr/sunshine-grand-apartment-metro-station.de.html?checkin=2027-05-03&checkout=2027-05-10&group_adults=3&no_rooms=1&group_children=0",
+    "link": "https://www.booking.com/hotel/gr/sunshine-grand-apartment-metro-station.de.html",
+    "score": "10 (28)",
+    "km": 3.71,
+    "walk": "46–53 Min.",
+    "total": 1253,
+    "imgs": [["sunshine-1", "Riesige Dachterrasse mit Esstisch und Markise"], ["sunshine-2", "Esstisch für sechs auf der Terrasse"], ["sunshine-3", "Sitzbank auf der Terrasse, Blick über die Dächer"]],
+    "dist": [0, "ca. 3,7 km, weit weg, mit der Metro ca. 10 Min."],
+    "terr": [2, "riesige Dachterrasse (ca. 130 m²) mit Esstisch für sechs und Markise"],
+    "view": [1, "Blick über die Dächer der Stadt, kein Meer"],
+    "rooms": [2, "jeder ein eigenes Zimmer: 2 Schlafzimmer mit Doppelbett, 1 mit Etagenbett, dazu Schlafsofa; 150 m², 2 Bäder"],
+    "verdict": "Riesig: 150 m², 3 Zimmer, 2 Bäder und eine Dachterrasse mit 130 m², dazu rund 418 € pro Person. Der Haken ist die Lage in Analipsi, 3,7 km von Ladadika, also jeden Tag Metro, und im dritten Zimmer steht nur ein Etagenbett.",
+    "von": "Puccini"
+  }
+]
