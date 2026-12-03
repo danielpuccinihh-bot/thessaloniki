@@ -4,7 +4,7 @@
 window.API_URL = '';
 
 // Wer mitreist. Beim ersten Öffnen wählt jeder seinen Namen.
-window.NAMES = ['Person 1', 'Person 2', 'Person 3'];
+window.NAMES = ['Puccini', 'Christopher', 'Bartosch'];
 
 (() => {
   const BK = s => 'https://www.booking.com/hotel/gr/' + s + '.de.html?checkin=2027-05-03&checkout=2027-05-10&group_adults=3&no_rooms=1&group_children=0';
