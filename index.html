@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="band">
@@ -16,14 +16,14 @@
     <h1>Thessaloniki, Mai 2027</h1>
     <p class="sub"><span><b>Mo 3. Mai – Mo 10. Mai</b> · 7 Nächte</span><span>Hamburg → Thessaloniki, direkt</span><span id="countdown"></span></p>
   </div>
-  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="-600 0 2400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5ea6" stop-opacity="0"/><stop offset="1" stop-color="#5fb3f0" stop-opacity=".35"/></linearGradient>
       <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683d8"/><stop offset="1" stop-color="#0a4a86"/></linearGradient>
       <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef4f9"/><stop offset="1" stop-color="#c9d9e7"/></linearGradient>
       <path id="planeShape" d="M-14 0 L10 -2 L16 0 L10 2 Z M-2 -1 L-8 -10 L-4 -10 L5 -1 Z M-2 1 L-8 10 L-4 10 L5 1 Z M-14 0 L-17 -5 L-14 -5 L-11 -1 Z M-14 0 L-17 5 L-14 5 L-11 1 Z"/>
     </defs>
-    <rect width="1200" height="300" fill="url(#sky)"/>
+    <rect x="-600" width="2400" height="300" fill="url(#sky)"/>
     <circle cx="1010" cy="80" r="46" fill="#f5b700"/>
     <circle cx="1010" cy="80" r="62" fill="#f5b700" opacity=".18"/>
     <path id="arc" d="M90 210 C 330 20, 760 10, 880 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 9" opacity=".7"/>
@@ -34,7 +34,7 @@
       <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#arc"/></animateMotion>
     </g>
     <!-- hills -->
-    <path d="M0 250 C 150 215, 260 230, 420 238 S 700 220, 820 232 S 1050 214, 1200 236 V300 H0Z" fill="#0a4a86" opacity=".55"/>
+    <path d="M-600 242 C -450 224, -300 240, -150 234 S -40 246, 0 250 C 150 215, 260 230, 420 238 S 700 220, 820 232 S 1050 214, 1200 236 S 1500 222, 1800 240 V300 H-600Z" fill="#0a4a86" opacity=".55"/>
     <!-- White Tower -->
     <g transform="translate(860 128)">
       <ellipse cx="34" cy="128" rx="70" ry="8" fill="#062f57" opacity=".5"/>
@@ -47,9 +47,9 @@
       <g fill="#0d5ea6" opacity=".75"><rect x="12" y="48" width="5" height="12" rx="2"/><rect x="32" y="48" width="5" height="12" rx="2"/><rect x="52" y="48" width="5" height="12" rx="2"/><rect x="22" y="84" width="5" height="12" rx="2"/><rect x="42" y="84" width="5" height="12" rx="2"/><rect x="29" y="108" width="10" height="18" rx="5"/></g>
       <text x="34" y="-20" text-anchor="middle" fill="#fff" font-family="Commissioner,sans-serif" font-weight="700" font-size="16">SKG</text>
     </g>
-    <rect x="0" y="254" width="1200" height="46" fill="url(#water)"/>
+    <rect x="-600" y="254" width="2400" height="46" fill="url(#water)"/>
     <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45">
-      <path d="M60 270 h40 M200 284 h60 M380 268 h30 M520 288 h50 M690 274 h40 M820 286 h30 M980 270 h50 M1100 284 h40"/>
+      <path d="M-520 276 h40 M-340 288 h50 M-170 270 h40 M1260 272 h50 M1420 286 h40 M1600 270 h50 M1740 284 h30 M60 270 h40 M200 284 h60 M380 268 h30 M520 288 h50 M690 274 h40 M820 286 h30 M980 270 h50 M1100 284 h40"/>
     </g>
   </svg>
 </header>

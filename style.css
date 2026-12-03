@@ -18,7 +18,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 h1{font-size:clamp(34px,5.5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800}
 .sub{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0;font-size:17px}
 .sub b{font-weight:700}
-.scene{display:block;width:100%;height:clamp(170px,26vw,300px);margin-top:20px}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(170px,26vw,320px);margin:20px calc(-1*max(5vw,16px)) 0}
 h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
 .lead{color:var(--muted);max-width:68ch;margin:0 0 28px}
 .passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
