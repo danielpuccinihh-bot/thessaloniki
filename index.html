@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reise nach Thessaloniki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topline"><div class="me">Du bist <b id="me-name">noch niemand</b> <button type="button" id="me-change">wechseln</button></div><span id="sync" role="status"></span></div>
+    <h1>Thessaloniki, Mai 2027</h1>
+    <p class="sub"><span><b>Mo 3. Mai – Mo 10. Mai</b> · 7 Nächte</span><span>Hamburg → Thessaloniki, direkt</span><span id="countdown"></span></p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5ea6" stop-opacity="0"/><stop offset="1" stop-color="#5fb3f0" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683d8"/><stop offset="1" stop-color="#0a4a86"/></linearGradient>
+      <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef4f9"/><stop offset="1" stop-color="#c9d9e7"/></linearGradient>
+      <path id="planeShape" d="M-14 0 L10 -2 L16 0 L10 2 Z M-2 -1 L-8 -10 L-4 -10 L5 -1 Z M-2 1 L-8 10 L-4 10 L5 1 Z M-14 0 L-17 -5 L-14 -5 L-11 -1 Z M-14 0 L-17 5 L-14 5 L-11 1 Z"/>
+    </defs>
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <circle cx="1010" cy="80" r="46" fill="#f5b700"/>
+    <circle cx="1010" cy="80" r="62" fill="#f5b700" opacity=".18"/>
+    <path id="arc" d="M90 210 C 330 20, 760 10, 880 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 9" opacity=".7"/>
+    <g fill="#fff" font-family="Commissioner,sans-serif" font-weight="700" font-size="16">
+      <circle cx="90" cy="210" r="6"/><text x="60" y="240">HAM</text>
+    </g>
+    <g class="plane" fill="#fff"><use href="#planeShape" transform="scale(1.4)"/>
+      <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#arc"/></animateMotion>
+    </g>
+    <!-- hills -->
+    <path d="M0 250 C 150 215, 260 230, 420 238 S 700 220, 820 232 S 1050 214, 1200 236 V300 H0Z" fill="#0a4a86" opacity=".55"/>
+    <!-- White Tower -->
+    <g transform="translate(860 128)">
+      <ellipse cx="34" cy="128" rx="70" ry="8" fill="#062f57" opacity=".5"/>
+      <rect x="0" y="22" width="68" height="104" fill="url(#tower)"/>
+      <rect x="44" y="22" width="24" height="104" fill="#b7cbdd" opacity=".55"/>
+      <rect x="14" y="0" width="40" height="26" fill="url(#tower)"/>
+      <rect x="40" y="0" width="14" height="26" fill="#b7cbdd" opacity=".55"/>
+      <g fill="#fff"><rect x="12" y="-8" width="7" height="9"/><rect x="25" y="-8" width="7" height="9"/><rect x="38" y="-8" width="7" height="9"/></g>
+      <g fill="#fff"><rect x="-4" y="14" width="9" height="10"/><rect x="12" y="14" width="9" height="10"/><rect x="28" y="14" width="9" height="10"/><rect x="44" y="14" width="9" height="10"/><rect x="60" y="14" width="9" height="10"/></g>
+      <g fill="#0d5ea6" opacity=".75"><rect x="12" y="48" width="5" height="12" rx="2"/><rect x="32" y="48" width="5" height="12" rx="2"/><rect x="52" y="48" width="5" height="12" rx="2"/><rect x="22" y="84" width="5" height="12" rx="2"/><rect x="42" y="84" width="5" height="12" rx="2"/><rect x="29" y="108" width="10" height="18" rx="5"/></g>
+      <text x="34" y="-20" text-anchor="middle" fill="#fff" font-family="Commissioner,sans-serif" font-weight="700" font-size="16">SKG</text>
+    </g>
+    <rect x="0" y="254" width="1200" height="46" fill="url(#water)"/>
+    <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45">
+      <path d="M60 270 h40 M200 284 h60 M380 268 h30 M520 288 h50 M690 274 h40 M820 286 h30 M980 270 h50 M1100 284 h40"/>
+    </g>
+  </svg>
+</header>
+<nav class="tabbar" aria-label="Bereiche"><div class="tabs"><a href="#flug">Flug</a><a href="#unterkunft">Unterkunft</a><a href="#kosten">Kostenkalkulator</a></div></nav>
+<main>
+<section class="band" id="flug" hidden>
+  <div class="wrap">
+    <h2>Flug</h2>
+    <p class="lead">Hamburg und Thessaloniki sind direkt verbunden, der Flug dauert etwa 2 Std. 40 Min. Noch ist nichts gebucht. Unten findet ihr die Suche mit unseren Daten.</p>
+
+    <div class="passes">
+      <article class="pass">
+        <div class="main">
+          <div class="lbl">Hinflug · Montag, 3. Mai 2027</div>
+          <div class="route">
+            <div><div class="code">HAM</div><div class="city">Hamburg</div></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M2 13h7l-3 7h2l5-7h6a2 2 0 0 0 0-4h-6L8 2H6l3 7H2z"/></svg></div>
+            <div style="text-align:right"><div class="code">SKG</div><div class="city">Thessaloniki</div></div>
+          </div>
+          <div class="facts">
+            <div><div class="lbl">Zeit</div>15:50 → 19:25</div>
+            <div><div class="lbl">Dauer</div>2:35 h</div>
+            <div><div class="lbl">Airline</div>Eurowings / Aegean</div>
+          </div>
+        </div>
+        <div class="stub"><div><div class="lbl">Datum</div><div class="big">03.05.</div></div><span class="status">nicht gebucht</span></div>
+      </article>
+
+      <article class="pass">
+        <div class="main">
+          <div class="lbl">Rückflug · Montag, 10. Mai 2027</div>
+          <div class="route">
+            <div><div class="code">SKG</div><div class="city">Thessaloniki</div></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M2 13h7l-3 7h2l5-7h6a2 2 0 0 0 0-4h-6L8 2H6l3 7H2z"/></svg></div>
+            <div style="text-align:right"><div class="code">HAM</div><div class="city">Hamburg</div></div>
+          </div>
+          <div class="facts">
+            <div><div class="lbl">Zeit</div>20:15 → 22:00</div>
+            <div><div class="lbl">Dauer</div>2:45 h</div>
+            <div><div class="lbl">Airline</div>Eurowings / Aegean</div>
+          </div>
+        </div>
+        <div class="stub"><div><div class="lbl">Datum</div><div class="big">10.05.</div></div><span class="status">nicht gebucht</span></div>
+      </article>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>Welche Woche? Am 9. Mai (Sonntag, Geburtstag) wird nicht gereist</h3>
+      <p style="margin:0 0 14px;color:var(--muted)">Direktflüge gibt es nur an fünf Tagen: Mo, Mi, Fr, Sa, So. Dienstags und donnerstags fliegt keiner. Aegean fliegt mittwochs und samstags abends. Eurowings fliegt montags, freitags, samstags und sonntags, meist morgens. Diese Wochen kommen in Frage:</p>
+      <div class="scroll">
+        <table class="opts stack">
+          <thead><tr><th>Woche</th><th>Hinflug</th><th>Rückflug</th><th class="num">p. P.</th><th>Hinweis</th></tr></thead>
+          <tbody>
+            <tr class="pick"><td><b>Mo 3. – Mo 10.</b></td><td>15:50 → 19:25<br><span class="air">Eurowings</span></td><td>20:15 → 22:00<br><span class="air">Eurowings</span></td><td class="num">~500 €</td><td>Bequeme Zeiten, zwei volle Tage nach dem Geburtstag. Aktueller Plan.</td></tr>
+            <tr><td><b>Mi 5. – Mi 12.</b></td><td>21:20 → 00:55<br><span class="air">Aegean</span></td><td>18:45 → 20:30<br><span class="air">Aegean</span></td><td class="num">~314 €</td><td>Am günstigsten. Ihr landet aber erst um 1 Uhr nachts.</td></tr>
+            <tr><td><b>Fr 7. – Fr 14.</b></td><td>05:55 → 09:30<br><span class="air">Eurowings</span></td><td>10:10 → 11:55<br><span class="air">Eurowings</span></td><td class="num">~540 €</td><td>Sehr früh los, nur ein Tag vor dem Geburtstag.</td></tr>
+            <tr><td><b>Sa 8. – Sa 15.</b></td><td>06:25 → 10:00<br><span class="air">Eurowings</span></td><td>18:45 → 20:30<br><span class="air">Aegean</span></td><td class="num">~542 €</td><td>Knapp, Ankunft am Tag vor dem Geburtstag. Den Aegean-Abendflug am 8. (148 €) besser nicht nehmen: Er landet um 00:55 am 9.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Die Preise sind zwei Einzelflüge pro Person, Stand 3. Dezember 2026 laut Google Flights, und können sich ändern. Uhrzeiten in Ortszeit, Griechenland ist eine Stunde weiter als Deutschland.</p>
+    </div>
+
+    <div class="panel search" style="margin-top:20px">
+      <div>
+        <h3>Direktflüge suchen, 3.–10. Mai</h3>
+        <div class="links">
+          <a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20SKG%20from%20HAM%20on%202027-05-03%20through%202027-05-10%20nonstop&hl=de&curr=EUR" target="_blank" rel="noopener">Google Flights <span>Daten + direkt</span></a>
+          <a class="btn" href="https://www.skyscanner.de/transport/fluge/ham/skg/270503/270510/?adultsv2=1&preferdirects=true" target="_blank" rel="noopener">Skyscanner <span>Daten + direkt</span></a>
+          <a class="btn" href="https://www.kayak.de/flights/HAM-SKG/2027-05-03/2027-05-10?fs=stops=0" target="_blank" rel="noopener">Kayak <span>Daten + direkt</span></a>
+          <a class="btn" href="https://www.eurowings.com/de/buchen/angebote/fluege-ab/DE/HAM/nach/GR/SKG.html" target="_blank" rel="noopener">Eurowings <span>Datum selbst wählen</span></a>
+          <a class="btn" href="https://flights.aegeanair.com/de/fl%C3%BCge-von-hamburg-nach-thessaloniki" target="_blank" rel="noopener">Aegean <span>Datum selbst wählen</span></a>
+        </div>
+      </div>
+        <ul class="info">
+          <li><b>Hinflug am 3. Mai:</b> Google Flights findet genau einen Direktflug, 15:50 → 19:25 Ortszeit (2 Std. 35 Min.), von Eurowings und Aegean gemeinsam angeboten.</li>
+          <li><b>Preis:</b> etwa 500 € pro Person hin und zurück (Stand 3. Dezember 2026, laut Google „normal“). Die Woche Mi 5. – Mi 12. wäre mit etwa 314 € deutlich günstiger (siehe Tabelle oben).</li>
+          <li><b>Tipp:</b> Bei Google Flights könnt ihr für diese Daten einen Preisalarm setzen. Bei Eurowings und Aegean müsst ihr die Daten selbst eintragen.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="unterkunft" hidden>
+  <div class="wrap">
+    <h2>Unterkunft</h2>
+    <p class="crit"><b>Unsere Ansprüche:</b> Wir sind 3 Freunde, also braucht jeder ein eigenes Bett. Am liebsten 3 Schlafzimmer, mindestens 2 Schlafzimmer plus Schlafsofa im Wohnzimmer · Balkon oder Terrasse, die nicht zu klein ist · möglichst nah an Ladadika.</p>
+    <p class="lead">Stimmt bei jeder Wohnung mit Ja, Vielleicht oder Nein ab. Sobald jemand abstimmt, wandert sie nach „Ausstehend“. Sagen alle drei Ja, landet sie bei „Einig“, bei dreimal Nein bei „Aussortiert“. Ihr könnt eure Stimme jederzeit ändern.</p>
+
+    <div class="subtabs" id="subtabs" role="group" aria-label="Wohnungen filtern">
+      <button type="button" data-g="neu" aria-pressed="true">Neu <span class="n">0</span></button>
+      <button type="button" data-g="offen" aria-pressed="false">Ausstehend <span class="n">0</span></button>
+      <button type="button" data-g="einig" aria-pressed="false">Einig <span class="n">0</span></button>
+      <button type="button" data-g="raus" aria-pressed="false">Aussortiert <span class="n">0</span></button>
+    </div>
+    <div class="favs" id="favs"></div>
+    <p class="empty" id="favs-empty" hidden></p>
+    <p class="note">Alle Angaben von Booking.com und Airbnb für 3 Erwachsene, 3.–10. Mai 2027, Stand 3. Dezember 2026. Die Entfernung ist Luftlinie bis zur Mitte von Ladadika, die Gehzeit eine Schätzung. Wie groß Balkon oder Terrasse sind, steht bei Booking nicht. Die Einschätzung stammt aus den Fotos der Anbieter. Die Fotos gehören den Gastgebern auf Booking.com und Airbnb.</p>
+
+    <div class="panel search" style="margin-top:32px">
+      <div>
+        <h3>Weitere Wohnungen suchen, 3.–10. Mai · <span class="pcount">3</span> Personen</h3>
+        <div class="links">
+          <a class="btn" id="l-airbnb" href="https://www.airbnb.de/s/Thessaloniki/homes?checkin=2027-05-03&checkout=2027-05-10&adults=3" target="_blank" rel="noopener">Airbnb <span>Daten + Personen</span></a>
+          <a class="btn" id="l-booking" href="https://www.booking.com/searchresults.de.html?ss=Thessaloniki&checkin=2027-05-03&checkout=2027-05-10&group_adults=3&no_rooms=1&group_children=0&nflt=ht_id%3D201" target="_blank" rel="noopener">Booking.com <span>nur Apartments</span></a>
+          <a class="btn" id="l-vrbo" href="https://www.fewo-direkt.de/search?destination=Thessaloniki&startDate=2027-05-03&endDate=2027-05-10&adults=3" target="_blank" rel="noopener">FeWo-direkt <span>Daten + Personen</span></a>
+        </div>
+      </div>
+      <ul class="info">
+        <li><b>Neue Wohnung gefunden?</b> Schickt den Link an Claude, dann kommt sie mit Bewertung hier dazu und landet unter „Neu“.</li>
+        <li><b>Worauf achten:</b> Klimaanlage, genug echte Betten, kostenlose Stornierung, und ob die Wohnung oben am Hang liegt (Ano Poli ist steil).</li>
+        <li><b>Vor Ort:</b> In Griechenland kommt pro Nacht eine kleine Klimaabgabe dazu, meist bar beim Check-in.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:32px">Welches Viertel?</h3>
+    <div class="hoods">
+      <article class="hood"><h4>Zentrum / Aristotelous</h4><p>Mitten drin, alles zu Fuß: Hafenpromenade, Weißer Turm, Märkte. Belebt und manchmal laut.</p><span class="tag">gut für den Anfang</span></article>
+      <article class="hood"><h4>Ladadika</h4><p>Altes Hafenviertel voller Tavernen und Bars. Ideal zum Ausgehen, nachts aber laut.</p><span class="tag">Nachtleben</span></article>
+      <article class="hood"><h4>Ano Poli</h4><p>Die Altstadt oben am Hang mit kleinen Gassen, Stadtmauer und Blick über den Golf. Ruhig, aber steil zurück nach oben.</p><span class="tag">Aussicht, ruhig</span></article>
+      <article class="hood"><h4>Kalamaria</h4><p>Wohnviertel im Südosten am Wasser, näher am Flughafen. Weiter vom Zentrum, dafür oft günstiger und größer.</p><span class="tag">mehr Platz</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kosten" hidden>
+  <div class="wrap">
+    <h2>Kostenkalkulator</h2>
+    <p class="lead">Alle Kosten der Reise an einem Ort, gemeinsam für uns drei. Was einer ändert, sehen die anderen nach ein paar Sekunden.</p>
+    <div class="costs">
+      <div class="panel" id="cost-panel">
+        <div class="calc">
+          <div><label for="ppl">Personen</label><input id="ppl" type="number" min="1" max="30" value="3" inputmode="numeric"></div>
+          <div><label for="nights">Nächte</label><input id="nights" type="number" min="1" max="60" value="7" inputmode="numeric"></div>
+        </div>
+        <div class="scroll" style="margin-top:16px">
+          <table class="items">
+            <thead><tr><th>Posten</th><th>Betrag (€)</th><th>Gilt für</th><th class="num">Summe</th><th><span class="sr">Löschen</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="row-btns">
+          <button type="button" id="add">+ Posten hinzufügen</button>
+          <button type="button" id="reset" class="ghost">Beispielwerte laden</button>
+        </div>
+        <p class="cost-who" id="cost-who">Noch niemand hat etwas geändert. Das sind Beispielwerte.</p>
+        <p class="note">Beispielwerte: Flug laut Google Flights (Mo 3. – Mo 10.), Wohnung grob nach unseren Favoriten, alles andere geschätzt. „Pro Tag“ zählt Nächte + 1, also <span id="dcount">8</span> Tage.</p>
+      </div>
+      <aside class="panel result">
+        <div class="total">
+          <div style="font-size:14px;font-weight:500">Reise gesamt</div>
+          <div class="big" id="sum">–</div>
+          <div class="pp"><b id="per">–</b> pro Person</div>
+        </div>
+        <div id="bars" class="bars"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">Reiseplanung Thessaloniki · Hamburg ⇄ Thessaloniki, Mai 2027.</div>
+</footer>
+
+<dialog id="who" aria-labelledby="who-h">
+  <h2 id="who-h">Wer bist du?</h2>
+  <p style="margin:0;color:var(--muted)">Damit die anderen sehen, wer abgestimmt oder geschrieben hat. Das Gerät merkt sich deine Wahl.</p>
+  <div id="who-btns"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
