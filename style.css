@@ -186,3 +186,20 @@ dialog h2{font-size:26px}
 .cost-who{font-size:14px;color:var(--muted);margin:12px 0 0}
 .tabbar{display:block;margin:0}
 .items .nm{min-width:10em}
+.suggest{margin-bottom:20px}
+.suggest h3{margin-top:0}
+.suggest p{margin:0 0 12px;color:var(--muted);max-width:80ch}
+.sg-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.suggest .sg-msg{margin:8px 0 0;font-size:14px}
+.suggest .sg-msg:empty{display:none}
+.sg-msg.bad{color:#c0392b}
+.sg-list{list-style:none;margin:8px 0 0;padding:0}
+.sg-list:empty{display:none}
+.sg-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.sg-list a{color:inherit;overflow-wrap:anywhere;flex:1 1 16em}
+.sg-st{font-weight:700;white-space:nowrap}
+.sg-st.wait{color:var(--muted)}
+.sg-st.ok{color:#2e8b57}
+.sg-st.err{color:#c0392b}
+.sg-by{color:var(--muted)}
+@media(max-width:560px){.sg-form{grid-template-columns:minmax(0,1fr)}}

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="band">
@@ -139,6 +139,18 @@
     <p class="crit"><b>Unsere Ansprüche:</b> Wir sind 3 Freunde, also braucht jeder ein eigenes Bett. Am liebsten 3 Schlafzimmer, mindestens 2 Schlafzimmer plus Schlafsofa im Wohnzimmer · Balkon oder Terrasse, die nicht zu klein ist · möglichst nah an Ladadika.</p>
     <p class="lead">Stimmt bei jeder Wohnung mit Ja, Vielleicht oder Nein ab. Sobald jemand abstimmt, wandert sie nach „Ausstehend“. Sagen alle drei Ja, landet sie bei „Einig“, bei dreimal Nein bei „Aussortiert“. Ihr könnt eure Stimme jederzeit ändern.</p>
 
+    <div class="panel suggest">
+      <h3>Wohnung vorschlagen</h3>
+      <p>Link von Booking.com oder Airbnb einfügen. Claude öffnet die Anzeige, misst den Weg nach Ladadika, sucht die Balkonfotos heraus und bewertet sie nach unseren Ansprüchen. Nach einigen Minuten steht sie fertig unter „Neu“.</p>
+      <form id="sg-form" class="sg-form" novalidate>
+        <label class="sr" for="sg-url">Link zur Wohnung</label>
+        <input id="sg-url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.booking.com/hotel/gr/… oder https://www.airbnb.de/rooms/…">
+        <button type="submit">Vorschlagen</button>
+      </form>
+      <p class="sg-msg" id="sg-msg" role="status"></p>
+      <ul class="sg-list" id="sg-list"></ul>
+    </div>
+
     <div class="subtabs" id="subtabs" role="group" aria-label="Wohnungen filtern">
       <button type="button" data-g="neu" aria-pressed="true">Neu <span class="n">0</span></button>
       <button type="button" data-g="offen" aria-pressed="false">Ausstehend <span class="n">0</span></button>
@@ -159,7 +171,7 @@
         </div>
       </div>
       <ul class="info">
-        <li><b>Neue Wohnung gefunden?</b> Schickt den Link an Claude, dann kommt sie mit Bewertung hier dazu und landet unter „Neu“.</li>
+        <li><b>Neue Wohnung gefunden?</b> Den Link oben bei „Wohnung vorschlagen“ einfügen. Sie kommt mit Bewertung unter „Neu“ dazu, sobald der Rechner von Puccini an ist.</li>
         <li><b>Worauf achten:</b> Klimaanlage, genug echte Betten, kostenlose Stornierung, und ob die Wohnung oben am Hang liegt (Ano Poli ist steil).</li>
         <li><b>Vor Ort:</b> In Griechenland kommt pro Nacht eine kleine Klimaabgabe dazu, meist bar beim Check-in.</li>
       </ul>
@@ -221,7 +233,7 @@
   <div id="who-btns"></div>
 </dialog>
 
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

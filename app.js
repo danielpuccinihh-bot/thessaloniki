@@ -2,7 +2,7 @@
 (() => {
   const $ = s => document.querySelector(s);
   const NAMES = window.NAMES;
-  const FAVS = window.FAVS;
+  const FAVS = window.FAVS.slice();
   const API = (window.API_URL || '').trim();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -145,7 +145,7 @@
   const favsEl = $('#favs');
   const cards = {};
 
-  FAVS.forEach(f => {
+  const addCard = f => {
     const a = el('article', 'fav' + (f.top ? ' top' : ''));
     a.dataset.id = f.id;
     const n = f.imgs.length;
@@ -179,7 +179,8 @@
       msgs: a.querySelector('.msgs'),
       chat: a.querySelector('.chat')
     };
-  });
+  };
+  FAVS.forEach(addCard);
 
   const slide = (box, dir) => {
     const w = box.clientWidth, max = box.scrollWidth - w;
@@ -295,6 +296,7 @@
     }[group];
     $('#me-name').textContent = me || 'noch niemand';
     renderChats();
+    renderSuggest();
     applyCosts();
   };
 
@@ -429,10 +431,108 @@
   nights.addEventListener('input', () => calc(true));
   costPanel.addEventListener('focusout', () => setTimeout(() => { if (!costPanel.contains(document.activeElement)) applyCosts(); }, 0));
 
+  /* ---------- Neue Wohnungen (neu.json, schreibt der Auftrag auf Puccinis Rechner) ---------- */
+  let newAt = 0;
+  const loadNew = async force => {
+    if (!force && Date.now() - newAt < 60000) return;
+    newAt = Date.now();
+    try {
+      const r = await fetch('neu.json?t=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) return;
+      const list = await r.json();
+      let added = false;
+      for (const f of Array.isArray(list) ? list : []) {
+        if (!f || !f.id || cards[f.id] || !Array.isArray(f.imgs)) continue;
+        try { addCard(f); FAVS.push(f); added = true; } catch (e) {}
+      }
+      if (added) render();
+    } catch (e) {}
+  };
+
+  /* ---------- Wohnung vorschlagen ---------- */
+  // Vorschlag:  Zeile Typ "chat", Wohnung "_vorschlag", Wert = Link
+  // Rückmeldung: Zeile Typ "chat", Wohnung "_status", Person "Claude", Wert = {"url","state":"arbeit|fertig|fehler","id","name","msg"}
+  const keyOf = u => {
+    try {
+      const x = new URL(String(u).trim());
+      const h = x.hostname.replace(/^www\./, '');
+      let m;
+      if (/(^|\.)booking\.com$/.test(h) && (m = x.pathname.match(/\/hotel\/[a-z]{2}\/([^/.]+)/i))) return 'bk:' + m[1].toLowerCase();
+      if (/(^|\.)airbnb\.[a-z.]+$/.test(h) && (m = x.pathname.match(/\/rooms\/(?:plus\/)?(\d+)/))) return 'ab:' + m[1];
+      return 'url:' + h + x.pathname.replace(/\/$/, '');
+    } catch (e) { return null; }
+  };
+  const okHost = u => { try { return /(^|\.)(booking\.com|airbnb\.[a-z.]+|abnb\.me)$/.test(new URL(u).hostname); } catch (e) { return false; } };
+  const sgMsg = (t, bad) => { const m = $('#sg-msg'); m.textContent = t; m.classList.toggle('bad', !!bad); };
+  const sgList = $('#sg-list');
+
+  const renderSuggest = () => {
+    const sug = [], seen = new Set(), stat = {};
+    for (const [t, type, apt, user, val] of allRows()) {
+      if (type !== 'chat') continue;
+      if (apt === '_status') {
+        try { const s = JSON.parse(val); const k = keyOf(s.url); if (k && (!stat[k] || t >= stat[k].t)) stat[k] = {...s, t}; } catch (e) {}
+      } else if (apt === '_vorschlag') {
+        const k = keyOf(val);
+        if (k && !seen.has(k)) { seen.add(k); sug.push({t, user, url: val, k}); }
+      }
+    }
+    sug.sort((a, b) => b.t - a.t);
+    const v = votesFor();
+    sgList.replaceChildren(...sug.slice(0, 8).map(s => {
+      const st = stat[s.k] || {};
+      const li = el('li');
+      const a = el('a', '', st.name || s.url);
+      a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      let cls = 'wait', txt = 'wartet auf Claude';
+      if (st.state === 'arbeit') txt = 'wird gerade bewertet';
+      if (st.state === 'fehler') { cls = 'err'; txt = 'hat nicht geklappt' + (st.msg ? ': ' + st.msg : ''); }
+      if (st.state === 'fertig') {
+        cls = 'ok';
+        if (st.id && cards[st.id]) {
+          const g = groupOf(v[st.id] || {});
+          txt = 'fertig, steht unter „' + GROUPS[g] + '“';
+          const go = el('button', 'ghost', 'Ansehen');
+          go.type = 'button';
+          go.addEventListener('click', () => {
+            group = g; try { sessionStorage.setItem('skg-group', g); } catch (e) {}
+            render(); cards[st.id].el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+          });
+          li.append(a, el('span', 'sg-st ' + cls, txt), go, el('span', 'sg-by', 'von ' + s.user));
+          return li;
+        }
+        txt = 'fertig, erscheint gleich';
+        loadNew();
+      }
+      li.append(a, el('span', 'sg-st ' + cls, txt), el('span', 'sg-by', 'von ' + s.user + ', ' + fmtTime(s.t)));
+      return li;
+    }));
+    return seen;
+  };
+
+  $('#sg-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = $('#sg-url');
+    let u = inp.value.trim();
+    if (!u) return;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    if (!okHost(u)) { sgMsg('Bitte einen Link von Booking.com oder Airbnb einfügen.', true); return; }
+    const k = keyOf(u);
+    if (FAVS.some(f => keyOf(f.url) === k)) { sgMsg('Diese Wohnung steht schon auf der Seite.', true); return; }
+    if (renderSuggest().has(k)) { sgMsg('Diese Wohnung wurde schon vorgeschlagen.', true); return; }
+    // Nur Adresse ohne Such- und Trackingangaben speichern; die Reisedaten ergänzt Claude.
+    try { const x = new URL(u); if (!/abnb\.me$/.test(x.hostname)) u = x.origin + x.pathname; } catch (e) {}
+    if (!me) { askWho(); sgMsg('Wähle erst deinen Namen, dann nochmal „Vorschlagen“.', true); return; }
+    inp.value = '';
+    if (await send('chat', '_vorschlag', u.slice(0, 500))) sgMsg('Danke! Claude schaut sich die Wohnung in den nächsten Minuten an, sobald der Rechner von Puccini an ist.');
+    else { inp.value = u; sgMsg('Speichern hat nicht geklappt. Bitte nochmal versuchen.', true); }
+  });
+
   /* ---------- Start ---------- */
   renderRows(false);
   render();
   load();
-  setInterval(() => { if (!document.hidden && API) load(); }, 20000);
+  loadNew(true);
+  setInterval(() => { if (!document.hidden && API) load(); loadNew(); }, 20000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && API) load(); });
 })();
