@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="band">
@@ -53,7 +53,7 @@
     </g>
   </svg>
 </header>
-<nav class="tabbar" aria-label="Bereiche"><div class="tabs"><a href="#flug">Flug</a><a href="#unterkunft">Unterkunft</a><a href="#kosten">Kostenkalkulator</a></div></nav>
+<nav class="tabbar" aria-label="Bereiche"><div class="tabs"><a href="#flug">Flug</a><a href="#unterkunft">Unterkunft</a><a href="#kosten">Kostenkalkulator</a><a href="#spiel">Bier-Jagd</a></div></nav>
 <main>
 <section class="band" id="flug" hidden>
   <div class="wrap">
@@ -225,6 +225,37 @@
     </div>
   </div>
 </section>
+<section class="band" id="spiel" hidden>
+  <div class="wrap">
+    <h2>Bier-Jagd in Ladadika</h2>
+    <p class="lead">Irgendwo zwischen Salaminos, Tsimiski, Ionos Dragoumi und Leof. Nikis steht ein Bier, und es wird leerer. Hol es, solange noch viel drin ist: volles Glas gibt 100 Punkte. Der wütende Barkeeper ist hinter dir her, wenn er dich erwischt, kostet das 50 Punkte. Du hast 60 Sekunden.</p>
+    <div class="bj">
+      <div class="bj-play">
+        <div class="bj-hud" aria-live="off">
+          <div><span class="lbl">Zeit</span><b id="bj-time">60</b></div>
+          <div><span class="lbl">Punkte</span><b id="bj-score">0</b></div>
+          <div><span class="lbl">Biere</span><b id="bj-beers">0</b></div>
+        </div>
+        <div class="bj-stage">
+          <canvas id="bj-canvas" width="900" height="620" tabindex="0" aria-label="Stilisierte Karte von Ladadika mit Bier und Barkeeper"></canvas>
+          <div class="bj-over" id="bj-over">
+            <div class="bj-card">
+              <div class="bj-res" id="bj-res">Bereit?</div>
+              <p id="bj-res-sub">Pfeiltasten oder WASD. Auf dem Handy: dorthin tippen oder ziehen, wo du hinwillst.</p>
+              <p id="bj-save" class="bj-save"></p>
+              <button type="button" id="bj-go">Los geht's</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel bj-board">
+        <h3>Bestenliste</h3>
+        <ol id="bj-list" class="bj-list"></ol>
+        <p id="bj-mine" class="note"></p>
+      </aside>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="band">
@@ -238,6 +269,7 @@
 </dialog>
 
 <script src="data.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="game.js?v=1"></script>
 </body>
 </html>

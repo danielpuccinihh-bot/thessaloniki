@@ -209,3 +209,30 @@ dialog h2{font-size:26px}
 .guest-note{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--sun) 22%,var(--bg));border:1px solid color-mix(in srgb,var(--sun) 60%,var(--line))}
 .who-sub{font-weight:400;font-size:14px;opacity:.8}
 #who-btns button.ghost{color:var(--ink)}
+/* Bier-Jagd */
+.bj{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.bj-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.bj-hud div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bj-hud b{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.bj-hud div:first-child b{color:var(--sea2)}
+.bj-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#efdcbc}
+#bj-canvas{display:block;width:100%;aspect-ratio:900/620;touch-action:none;cursor:crosshair}
+#bj-canvas:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.bj-over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,26,46,.45);padding:16px}
+.bj-over[hidden]{display:none}
+.bj-card{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px 24px;text-align:center;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bj-card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.bj-res{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1}
+.bj-save:empty{display:none}
+.bj-card button{margin-top:16px;min-width:160px;background:var(--sun);color:#0b2238;font-size:18px}
+.bj-card button:hover{background:#ffc928}
+.bj-list{list-style:none;margin:0;padding:0}
+.bj-list li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;padding:8px 6px;border-top:1px solid var(--line)}
+.bj-list li.none{display:block;color:var(--muted)}
+.bj-list li.mine{background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:8px}
+.bj-list .rk{grid-row:1/3;align-self:center;font-weight:800;text-align:center}
+.bj-list .nm{font-weight:700}
+.bj-list .pt{font-weight:800;font-variant-numeric:tabular-nums}
+.bj-list .dt{grid-column:2/4;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.bj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bj-hud b{font-size:22px}.bj-hud div{padding:6px 10px}}

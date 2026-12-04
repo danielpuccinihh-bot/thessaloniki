@@ -24,7 +24,7 @@
   }
 
   /* ---------- Reiter ---------- */
-  const TABS = ['flug', 'unterkunft', 'kosten'];
+  const TABS = ['flug', 'unterkunft', 'kosten', 'spiel'];
   const showTab = () => {
     const h = location.hash.slice(1);
     const t = TABS.includes(h) ? h : 'unterkunft';
@@ -99,7 +99,7 @@
 
   const send = async (type, apt, value) => {
     if (!me) { askWho(); return false; }
-    if (isGuest() && (type !== 'chat' || String(apt).startsWith('_'))) return false;  // Gäste dürfen nur chatten
+    if (isGuest() && (type !== 'chat' || (String(apt).startsWith('_') && apt !== '_bier'))) return false;  // Gäste dürfen nur chatten
     const row = [Date.now(), type, apt, me, value];
     if (!API) {
       rows.push(row);
@@ -308,6 +308,7 @@
     renderChats();
     renderSuggest();
     applyCosts();
+    document.dispatchEvent(new Event('skg:rows'));
   };
 
   /* ---------- Gemeinsamer Kostenrechner ---------- */
@@ -547,6 +548,9 @@
     if (await send('chat', '_vorschlag', u.slice(0, 500))) sgMsg('Danke! Claude schaut sich die Wohnung in den nächsten Minuten an, sobald der Rechner von Puccini an ist.');
     else { inp.value = u; sgMsg('Speichern hat nicht geklappt. Bitte nochmal versuchen.', true); }
   });
+
+  // Schnittstelle für das Spiel (game.js): Zeilen lesen, Highscore speichern
+  window.SKG = {rows: allRows, me: () => me, send: v => send('chat', '_bier', v)};
 
   /* ---------- Start ---------- */
   renderRows(false);
