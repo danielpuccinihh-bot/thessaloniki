@@ -137,7 +137,7 @@
   <div class="wrap">
     <h2>Unterkunft</h2>
     <p class="crit"><b>Unsere Ansprüche:</b> Wir sind 3 Freunde, also braucht jeder ein eigenes Bett. Am liebsten 3 Schlafzimmer, mindestens 2 Schlafzimmer plus Schlafsofa im Wohnzimmer · Balkon oder Terrasse, die nicht zu klein ist · möglichst nah an Ladadika.</p>
-    <p class="lead">Stimmt bei jeder Wohnung mit Ja, Vielleicht oder Nein ab. Sobald jemand abstimmt, wandert sie nach „Ausstehend“. Sagen alle drei Ja, landet sie bei „Einig“, bei dreimal Nein bei „Aussortiert“. Ihr könnt eure Stimme jederzeit ändern.</p>
+    <p class="lead">Stimmt bei jeder Wohnung mit Ja, Vielleicht oder Nein ab. Unter „Neu“ stehen die Wohnungen, zu denen du noch nichts gesagt hast. Hast du abgestimmt und fehlt noch jemand, steht sie bei dir unter „Ausstehend“. Haben alle abgestimmt, landet sie bei dreimal Ja unter „Einig“, bei mindestens zwei Nein unter „Abgelehnt“ und sonst unter „Unentschlossen“. Ihr könnt eure Stimme jederzeit ändern.</p>
 
     <div class="panel suggest">
       <h3>Wohnung vorschlagen</h3>
@@ -157,7 +157,8 @@
       <button type="button" data-g="neu" aria-pressed="true">Neu <span class="n">0</span></button>
       <button type="button" data-g="offen" aria-pressed="false">Ausstehend <span class="n">0</span></button>
       <button type="button" data-g="einig" aria-pressed="false">Einig <span class="n">0</span></button>
-      <button type="button" data-g="raus" aria-pressed="false">Aussortiert <span class="n">0</span></button>
+      <button type="button" data-g="unent" aria-pressed="false">Unentschlossen <span class="n">0</span></button>
+      <button type="button" data-g="raus" aria-pressed="false">Abgelehnt <span class="n">0</span></button>
     </div>
     <div class="favs" id="favs"></div>
     <p class="empty" id="favs-empty" hidden></p>
@@ -237,6 +238,6 @@
 </dialog>
 
 <script src="data.js?v=7"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

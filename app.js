@@ -133,13 +133,16 @@
     }
     return v;
   };
-  const GROUPS = {neu: 'Neu', offen: 'Ausstehend', einig: 'Einig', raus: 'Aussortiert'};
+  const GROUPS = {neu: 'Neu', offen: 'Ausstehend', einig: 'Einig', unent: 'Unentschlossen', raus: 'Abgelehnt'};
+  // Neu und Ausstehend hängen davon ab, wer schaut: Neu = du hast noch nicht abgestimmt.
+  // Gäste (und wer noch keinen Namen gewählt hat) sehen unter Neu, wozu noch niemand abgestimmt hat.
   const groupOf = (vv = {}) => {
     const given = NAMES.map(n => vv[n]).filter(Boolean);
-    if (!given.length) return 'neu';
-    if (given.length === NAMES.length && given.every(x => x === 'ja')) return 'einig';
-    if (given.length === NAMES.length && given.every(x => x === 'nein')) return 'raus';
-    return 'offen';
+    if (NAMES.includes(me) ? !vv[me] : !given.length) return 'neu';
+    if (given.length < NAMES.length) return 'offen';
+    if (given.every(x => x === 'ja')) return 'einig';
+    if (given.filter(x => x === 'nein').length >= 2) return 'raus';
+    return 'unent';
   };
 
   /* ---------- Wohnungskarten ---------- */
@@ -272,7 +275,7 @@
 
   const render = () => {
     const v = votesFor();
-    const counts = {neu: 0, offen: 0, einig: 0, raus: 0};
+    const counts = {neu: 0, offen: 0, einig: 0, unent: 0, raus: 0};
     for (const f of FAVS) {
       const vv = v[f.id] || {};
       const g = groupOf(vv);
@@ -294,10 +297,11 @@
     const empty = $('#favs-empty');
     empty.hidden = counts[group] > 0;
     empty.textContent = {
-      neu: 'Keine Wohnung ohne Stimmen mehr. Schaut unter „Ausstehend“.',
-      offen: 'Hier landen Wohnungen, sobald jemand abgestimmt hat.',
+      neu: NAMES.includes(me) ? 'Du hast überall abgestimmt. Schau unter „Ausstehend“, wer noch fehlt.' : 'Zu jeder Wohnung hat schon jemand abgestimmt.',
+      offen: 'Hier landen Wohnungen, bei denen du schon abgestimmt hast, aber noch jemand fehlt.',
       einig: 'Noch keine Wohnung, bei der alle drei Ja gesagt haben.',
-      raus: 'Noch keine Wohnung mit dreimal Nein.'
+      unent: 'Hier landen Wohnungen, bei denen alle abgestimmt haben, aber ohne klares Ergebnis.',
+      raus: 'Noch keine Wohnung mit mindestens zwei Nein.'
     }[group];
     $('#me-name').textContent = me || 'noch niemand';
     lockGuest();
